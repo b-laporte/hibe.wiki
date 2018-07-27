@@ -18,6 +18,9 @@ Tell if an object is a dataset
 ### ``` function lastVersion<T>(dataNode: T): T ```
 Return the last version of an object (note: this is not necessarily the direct next version). Last version is always mutable.
 
+### ``` async function mutationComplete<T>(dataset: T): Promise<T> ```
+Return a promise that will be fulfilled when the mutation of the dataset passes as argument is completed (or immediately if the dataset is not being mutated)
+
 ```js
 @Dataset
 class TestNode {
@@ -35,4 +38,21 @@ console.log(isImmutable(o)); // print true
 console.log(isMutating(o));  // print false
 console.log(isMutating(o2)); // print false
 console.log(lastVersion(o) === o2); // print true
+```
+
+### ``` function watch(d: any, fn: (any) => void): ((any) => void) ```
+Register a callback that will be called when a new version of a given dataset is spawn. The same callback will be called for any subsequent version (no need to re-register) - until unwatch() is called
+
+### ``` function unwatch(d: any, watchFn: ((any) => void) | null) ```
+Unregister a watch callback
+
+```js
+let node = initNewArrTestNode();
+
+let watchRef = watch(node, (newNode) => {
+  node = newNode;
+  // do something - e.g. UI refresh
+});
+
+unwatch(node, watchRef);
 ```
