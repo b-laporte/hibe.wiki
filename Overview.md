@@ -2,7 +2,7 @@
 
 hibe is library to create immutable data objects through a 'mutable' api
 
-Core concepts are explained in the main [readme](../..) file. The present pages give a more detailed presentation of the APIs exposed to the developers
+Core concepts are explained in the main [readme](https://github.com/b-laporte/hibe) file. The present pages give a more detailed presentation of the APIs exposed to the developers
 
 ## General helper functions
 
