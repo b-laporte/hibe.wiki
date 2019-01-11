@@ -1,27 +1,27 @@
-Hibe provides 2 powerful methods to create or convert datasets from or to JavaScript
+Hibe provides 2 methods to load or convert datasets from a JavaScript Object
 
-## Create a dataset from a JavaScript object
+## Load a dataset from a JavaScript object
 
-Datasets can be created from JavaScript through the create function:
-```function create<T>(c: Constructor<T> | Factory<T>, json?: Object): T ```
+Datasets can be created from JavaScript through the load function:
+```load<T>(json: Object, c: Constructor<T> | Factory<T>):T ```
 Examples:
 ```js
-let tn = create(TestNode, { value: "v2", node: { value: "v3", node: { value: "v4" } } });
-let l = create(hList(String), ["a", "b", null, "c", undefined, "d"]);
-let d = create(hDictionary(TestNode), { a: { value: "a" }, c: { value: "c" } });
+let tn = load({ value: "v2", node: { value: "v3", node: { value: "v4" } } }, TestNode);
+let l = load(json = [{ value: "a" }, null, { value: "c" }], list(TestNode));
+let m = load({ a: { value: "a" }, c: { value: "c" } }, map(TestNode));
 ```
 
 ## Convert a dataset to a JavaScript object
 
-Conversely datasets can be converted to JS throuth the convert2JS function:
-```function convert2JS(d: any, converter?: JSConverter): any```
+Conversely datasets can be converted to JS through the convert function:
+```function convert(d: any, converter?: JSConverter): any```
 Examples:
 ```js
 @Dataset 
 class TestNode {
-    @string() value = "v1";
-    @dataset(TestNode, true) node: TestNode; 
-    @dataset(TestNode) node2: TestNode | undefined | null; 
+    @value() value = "v1";
+    @dataset(TestNode) node: TestNode; 
+    @dataset(TestNode, false) node2: TestNode | undefined; 
 }
 let tn1 = new TestNode(), tn2 = new TestNode(), tn3 = new TestNode();
 tn2.value = "v2";
@@ -30,17 +30,17 @@ tn1.node = tn2;
 tn2.node = tn3;
 tn2.node2 = tn3;
 
-assert.deepEqual(convert2JS(tn1), {
+assert.deepEqual(convert(tn1), {
     value: "v1",
     node: {
         value: "v2",
         node: { value: "v3" },
         node2: { value: "v3" }
     }
-}, "convert2JS");
+}, "convert tn1");
 ```
 ## Custom conversion
-Convert2JS accepts a 2nd *converter* argument which allows to precisely define how the object should be converted
+Convert accepts a second *converter* argument which allows to precisely define how the object should be converted
 ```js
 export interface JSConversionContext {
     UNDEFINED: {},
@@ -78,7 +78,7 @@ function c(o: any, cc: JSConversionContext) {
     }
 }
 
-assert.deepEqual(convert2JS(tn1, c), {
+assert.deepEqual(convert(tn1, c), {
     value: "v1",
     node: {
         value: "v2",
@@ -86,5 +86,5 @@ assert.deepEqual(convert2JS(tn1, c), {
         node: "tn3",
         node2: "tn3"
     }
-}, "convert2JS");
+}, "convert tn1");
 ```
