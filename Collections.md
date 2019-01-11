@@ -1,7 +1,9 @@
 Hibe supports two kind of collections: JS Arrays and Maps
 
 ## Arrays
-Hibe Arrays (identified through @datalist()) allow to track changes in list collections indexed by numbers. Hibe automatically creates a proxy object to track item changes. All JS Array methods are supported as the hibe proxy is transparent.
+Hibe Arrays (identified through @datalist()) allow to track changes in list collections indexed by numbers. Hibe automatically creates a proxy object to track item changes. All JS [Array][mdnArray] methods are supported as the hibe proxy is transparent.
+
+[mdnArray]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
 
 ```js
 @Dataset()
