@@ -15,11 +15,11 @@ Tell if an object is immutable (i.e. if it has already been mutated and cannot b
 ### ``` function isDataset(d:any): boolean```
 Tell if an object is a dataset
 
-### ``` function lastVersion<T>(dataNode: T): T ```
-Return the last version of an object (note: this is not necessarily the direct next version). Last version is always mutable.
+### ``` function latestVersion<T>(dataNode: T): T ```
+Return the latest version of an object (note: this is not necessarily the immediate next version). Latest version is always mutable.
 
 ### ``` async function mutationComplete<T>(dataset: T): Promise<T> ```
-Return a promise that will be fulfilled when the mutation of the dataset passes as argument is completed (or immediately if the dataset is not being mutated)
+Return a promise that will be fulfilled when the mutation of the dataset passes as argument is completed (or immediately if the dataset is not being mutated). The result of the promise is the latest version of the dataset
 
 ```js
 @Dataset
