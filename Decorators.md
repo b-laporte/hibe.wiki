@@ -32,8 +32,7 @@ Property decorator to describe a property that is also a Dataset. It has 2 argum
 @Dataset()
 class LinkedListNode {
     @value() value;
-    @dataset(TestNode, false) next: LinkedListNode; 
-    // note: for list or dictionary of nodes cf. hList or hDictionary factories
+    @dataset(TestNode, false) next: LinkedListNode;
 }
 ```
 
