@@ -53,7 +53,7 @@ export class ArrTestNode {
 ```
 
 ## @datalist()
-Property decorator to describe a Array property. It takes 2 arguments
+Property decorator to describe an Array property. It takes 2 arguments
 - first: the Dataset constructor or a factory function of the **array item** [mandatory]
 - second: a boolean indicating if the array should be automatically created on first get() [optional - default: true]
 
@@ -64,5 +64,5 @@ Property decorator to describe a Map property. It takes 2 arguments
 - first: the Dataset constructor or a factory function of the **map item** [mandatory]
 - second: a boolean indicating if the array should be automatically created on first get() [optional - default: true]
 
-Note1: Data Map keys must be strings (otherwise they are not serializable - cf. convert())<br/>
-Note2: @datamap(Foo) is equivalent to @dataset(map(Foo))
+Note 1: Data Map keys must be strings (otherwise they are not serializable - cf. convert())<br/>
+Note 2: @datamap(Foo) is equivalent to @dataset(map(Foo))
