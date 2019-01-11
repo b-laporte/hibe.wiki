@@ -1,7 +1,7 @@
-Hibe supports 2 kinds of observable collections: JS Arrays and Maps
+Hibe supports two kind of collections: JS Arrays and Maps
 
 ## Arrays
-Hibe Arrays (identified through @datalist()) allow to track changes in array collections indexed by numbers (aka. Lists :-)). Hibe automatically creates a proxy object to track item changes. All JS Array methods are supported as the hibe proxy is fully transparent.
+Hibe Arrays (identified through @datalist()) allow to track changes in list collections indexed by numbers. Hibe automatically creates a proxy object to track item changes. All JS Array methods are supported as the hibe proxy is transparent.
 
 ```js
 @Dataset()
@@ -19,7 +19,7 @@ export class ListSamples {
 ```
 
 ## Maps
-Hibe also support Map collections based on JavaScript Maps (cf. @datamap()). Like for Arrays, hibe automatically creates a JS Proxy to track map and map item changes.
+Hibe also supports Map collections based on JavaScript Maps (cf. @datamap()). Like for Arrays, hibe automatically creates a JS Proxy to track map and map item changes - so all [Map][mdnMap] properties and methods are supported
 
 ```js
 @Dataset()
