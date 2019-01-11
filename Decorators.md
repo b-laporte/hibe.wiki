@@ -4,7 +4,7 @@ List of decorators that can be used on hibe datasets:
 ## @Dataset()
 Class decorator to declare a class as a dataset
 ```js
-import { Dataset, string } from "../hibe";
+import { Dataset, value } from "../hibe";
 @Dataset()
 class Greeting {
     @value() message = "hello";
