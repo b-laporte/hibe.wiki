@@ -1,63 +1,32 @@
-Hibe supports 2 kinds of observable collections: List and Dictionary
+Hibe supports 2 kinds of observable collections: JS Arrays and Maps
 
-## List
-Hibe lists allow to track changes in item collections indexed by numbers (aka. Lists :-))
+## Arrays
+Hibe Arrays (identified through @datalist()) allow to track changes in array collections indexed by numbers (aka. Lists :-)). Hibe automatically creates a proxy object to track item changes. All JS Array methods are supported as the hibe proxy is fully transparent.
 
-### List factory
-Lists must be created through a call to the hList factory which allows to support any level of nested lists
 ```js
-let list = hList(TestNode)(); // List of TestNodes
-let list2 = hList(hList(TestNode))(); // List of list of TestNodes
-// note: lists are datasets
-console.log(isDataset(list)); // print true
-```
+@Dataset()
+export class Record {
+    @value() name = "";
+}
 
-### List API
-List provide a subset of the JavaScript Array API. Most notable difference is that **items must be accessed through get() and set()** methods instead of [] accessors. Note: new items can be directly created through a call to the newItem() method
-```js
-interface List<T> {
-    length: number;
-    set(index: number, item: T | null): T | null;
-    get(index: number): T | null;
-    newItem(index?: number): T;
-    push(...items: T[]): void;
-    forEach(cb: (item: T, index?: number, dataList?: List<T>) => void, cbThis?): void;
-    filter(cb: (item: T, index?: number, dataList?: List<T>) => boolean, cbThis?): T[];
-    filterItems(cb: (item: T, index?: number, dataList?: List<T>) => boolean, cbThis?): this;
-    indexOf(searchElement: any, fromIndex?: number): number;
-    splice(start: number, deleteCount: number | undefined, ...items: T[]): void;
-    toArray(): T[];
-    toString(): string;
-    dispose(): T[];
+@Dataset()
+export class ListSamples {
+    @datalist(String) list1: string[];                   // list of strings
+    @datalist(Record) list2: Record[];                   // list of Record datasets
+    @datalist(list(Record)) list3: Record[][];           // list of list of Record datasets
+    @datalist(list(list(Record))) list3: Record[][][];   // list of list of list of Record datasets
 }
 ```
 
-## Dictionary
-Hibe dictionaries allow to track changes in item collections indexed by strings
+## Maps
+Hibe also support Map collections based on JavaScript Maps (cf. @datamap()). Like for Arrays, hibe automatically creates a JS Proxy to track map and map item changes.
 
-### Dictionary factory
-Dictionaries must be created through a call to the hDictionary factory which allows to support any level of nested dictionaries & lists
 ```js
-let d = hDictionary(TestNode)(); // Dictionary of TestNodes
-let d2 = hDictionary(hList(TestNode))(); // Dictionary of list of TestNodes
-// note: dictionaries are datasets
-console.log(isDataset(d)); // print true
-```
-
-### List API
-Dictionary provide an API similar to Java dictionaries. Note: new items can be directly created through a call to the newItem() method
-```js
-interface Dictionary<T> {
-    size: number;
-    isEmpty: boolean;
-    keys: string[];
-    newItem(key: string): T;
-    put(key: string, item: T | null): T | null;
-    get(key: string): T | null;
-    remove(key: string): void;
-    toObject(): {};
-    toString(): string;
-    dispose(): {};
+@Dataset()
+export class MapSamples {
+    @datamap(String) map1: Map<string,string>;                            // map of strings
+    @datamap(Record) map2: Map<string,string>;                            // map of Record datasets
+    @datamap(map(Record)) map3: Map<string,Map<string,Record>>;           // map of map of Record datasets
+    @datamap(list(map(Record))) map4: Map<string,Map<string,Record>[]>;   // map of list of map of Records
 }
 ```
-
