@@ -21,6 +21,8 @@ export class ListSamples {
 ## Maps
 Hibe also supports Map collections based on JavaScript Maps (cf. @datamap()). Like for Arrays, hibe automatically creates a JS Proxy to track map and map item changes - so all [Map][mdnMap] properties and methods are supported
 
+[mdnMap]:https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+
 ```js
 @Dataset()
 export class MapSamples {
