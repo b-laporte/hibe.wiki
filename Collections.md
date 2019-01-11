@@ -16,7 +16,7 @@ export class ListSamples {
     @datalist(String) list1: string[];                   // list of strings
     @datalist(Record) list2: Record[];                   // list of Record datasets
     @datalist(list(Record)) list3: Record[][];           // list of list of Record datasets
-    @datalist(list(list(Record))) list3: Record[][][];   // list of list of list of Record datasets
+    @datalist(list(list(Record))) list4: Record[][][];   // list of list of list of Record datasets
 }
 ```
 
